@@ -1,0 +1,32 @@
+---
+title: "AI Governance and the EU AI Act, in Practice"
+description: "Governance isn't a compliance tax bolted on at the end — designed in early, it's what gets enterprise AI deployed at all."
+date: "2026-03-08"
+tag: "Governance"
+---
+
+In Europe especially, the question is no longer "can the model do it?" but "can you account for what it did?" The EU AI Act turns responsible AI from a nice-to-have into a condition of deployment. The good news: the patterns that satisfy regulators are the same ones that make systems trustworthy.
+
+## Governance as an architectural feature
+
+Treating governance as paperwork you produce after the fact is how projects stall. Treated as architecture — designed in from the first diagram — it becomes the thing that lets a cautious enterprise say yes. Three mechanisms do most of the work.
+
+### 1. Audit logging
+
+Every consequential decision an agent makes should be reconstructable after the fact: what it saw, what it chose, and why. This isn't just compliance — it's how you debug a non-deterministic system.
+
+### 2. Transparency
+
+Users and operators should be able to see how an output was produced, not just receive it. Surfacing retrieved sources, intermediate steps, and confidence makes the system legible.
+
+### 3. Human-oversight gates
+
+For high-impact actions, a person stays in the loop with the authority to approve, reject, or amend. Oversight is where accountability actually lives.
+
+## Map controls to risk, not to fear
+
+The Act is risk-tiered, and your engineering effort should be too. Not every feature is high-risk, and over-governing a trivial workflow wastes the same goodwill that under-governing a serious one destroys. The skill is matching the weight of the control to the weight of the decision.
+
+## Why builders should care
+
+Accountability, transparency, and oversight aren't constraints on good AI engineering — they *are* good AI engineering. The same audit trail that satisfies a regulator is the one that saves you at 2am when you need to know what your agent actually did. Build for accountability and compliance largely takes care of itself.

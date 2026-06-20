@@ -1,0 +1,35 @@
+---
+title: "Building Agentic AI Systems That Survive Production"
+description: "Why orchestration, modularity, and oversight matter more than model size when you ship agents into real enterprises."
+date: "2026-05-20"
+tag: "Agentic AI"
+---
+
+Everyone can demo an agent. Far fewer can keep one running inside an enterprise where the inputs are messy, the stakes are real, and someone has to answer for what it did. The gap between those two things is almost entirely architecture.
+
+## Orchestration beats a bigger prompt
+
+The instinct when an agent fails is to write a longer prompt. In practice, the systems that hold up decompose work instead of inflating instructions. A thin orchestrator that plans a task graph and routes each step to a focused sub-agent will outperform one monolithic prompt trying to do everything — and it's far easier to debug.
+
+- **Intake** grounds the request against real context.
+- **Planning** turns a goal into a sequence of discrete tasks.
+- **Execution** runs each task through a specialised sub-agent with tools.
+- **Memory** writes outcomes back so the system improves across sessions.
+
+## Modularity is what lets you say yes to the next use case
+
+When sub-agents are small and well-bounded, a new requirement becomes additive — you add a capability rather than rewrite a prompt that twelve other behaviours depend on. This is the single biggest predictor of whether an agent platform survives its second quarter.
+
+## Keep a human in the loop where it counts
+
+Not every action needs approval. The consequential ones do. Human-in-the-loop gates on irreversible steps cost you a little latency and buy you the trust that gets a system deployed at all.
+
+```text
+goal → plan → [task → sub-agent → tool]* → approval gate → commit → memory
+```
+
+## Evaluate like you mean it
+
+You cannot improve what you do not measure. Systematic evaluation pipelines — accuracy, reliability, and regression checks on real traffic — are the difference between "it felt better" and "it is better." Treat eval as a first-class part of the system, not a notebook you run once.
+
+The headline: agents become production-grade not when the model gets smarter, but when the system around it gets disciplined.

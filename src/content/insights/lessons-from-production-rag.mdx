@@ -1,0 +1,35 @@
+---
+title: "Lessons from Production RAG"
+description: "Retrieval-augmented generation looks simple in a notebook and gets hard the moment real documents and real users show up."
+date: "2026-04-12"
+tag: "RAG"
+---
+
+Retrieval-augmented generation is the most reliable way to make an LLM useful over private data — and the easiest to get subtly wrong. The demo always works. Production is where the details bite.
+
+## Retrieval quality is the whole game
+
+If the right passage never reaches the model, no amount of prompting saves the answer. Most "the LLM is hallucinating" complaints are actually retrieval failures wearing a costume. Before touching the generation prompt, measure whether the correct chunk is even in the top-k.
+
+## Chunking is a design decision, not a default
+
+Chunk size and overlap quietly determine your ceiling. Too large and you dilute the embedding; too small and you sever the context a passage needs to make sense. There is no universal number — it depends on your documents, and you should test it rather than copy it.
+
+## Ground the answer, then show your work
+
+Two habits build trust faster than fluent prose:
+
+1. **Constrain generation to retrieved context.** If it isn't in the passages, the model shouldn't assert it.
+2. **Cite the source.** Letting users see *where* an answer came from turns a black box into a tool they'll actually rely on.
+
+## Watch the unglamorous metrics
+
+Production RAG lives or dies on things that never appear in a demo:
+
+- Latency at the 95th percentile, not the average.
+- Index freshness — how fast new documents become answerable.
+- Failure behaviour when retrieval comes back empty.
+
+## The payoff
+
+Done well, RAG collapses minutes of manual document hunting into seconds, and it does so with answers a user can verify. That combination — fast and trustworthy — is exactly what makes it production-worthy. Get retrieval right and the rest of the system has room to shine.
